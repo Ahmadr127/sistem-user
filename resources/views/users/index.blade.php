@@ -19,34 +19,23 @@
             </a>
         </x-slot>
 
-        <x-table-filter search-placeholder="Cari nama, username, atau email..." />
+        <x-table-filter search-placeholder="Cari nama, NIP, username, atau email..." />
 
-        <x-table :columns="['Nama', 'NIK', 'Username', 'Email', 'Role', 'Tanggal Dibuat', 'Aksi']" :pagination="$users" class="border-0 rounded-none shadow-none">
+        <x-table :columns="['Nama Lengkap', 'NIP', 'Username', 'Email', 'Unit', 'Tanggal Dibuat', 'Aksi']" :pagination="$users" class="border-0 rounded-none shadow-none">
             @foreach($users as $user)
             <tr class="hover:bg-gray-50 transition-colors">
                 <td class="px-4 py-3 whitespace-nowrap">
                     <div class="flex items-center gap-2">
                         <div class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center flex-shrink-0">
-                            <span class="text-xs font-medium text-gray-600">{{ strtoupper(substr($user->name, 0, 2)) }}</span>
+                            <span class="text-xs font-medium text-gray-600">{{ strtoupper(substr($user->nama_lengkap, 0, 2)) }}</span>
                         </div>
-                        <div class="text-sm font-medium text-gray-900">{{ $user->name }}</div>
+                        <div class="text-sm font-medium text-gray-900">{{ $user->nama_lengkap }}</div>
                     </div>
                 </td>
-                <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-900">{{ $user->nik ?? '-' }}</td>
+                <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-900">{{ $user->nip ?? '-' }}</td>
                 <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-900">{{ $user->username }}</td>
                 <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-900">{{ $user->email }}</td>
-                <td class="px-4 py-3 whitespace-nowrap">
-                    @if($user->role)
-                    <span class="inline-flex px-2 py-0.5 text-xs font-semibold rounded-full
-                        @if($user->role->name === 'admin') bg-red-100 text-red-800
-                        @elseif($user->role->name === 'librarian') bg-blue-100 text-blue-800
-                        @else bg-green-100 text-green-800 @endif">
-                        {{ $user->role->display_name }}
-                    </span>
-                    @else
-                    <span class="text-sm text-gray-500">Tidak ada role</span>
-                    @endif
-                </td>
+                <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-900">{{ $user->unit?->nama_unit ?? '-' }}</td>
                 <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-500">{{ $user->created_at->format('d/m/Y H:i') }}</td>
                 <td class="px-4 py-3 whitespace-nowrap">
                     <x-actions>

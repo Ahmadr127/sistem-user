@@ -2,31 +2,18 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
     /**
      * Seed the application's database.
+     *
+     * Data users & units berasal dari SIMUTU dan sudah ada di database db_user.
+     * Seeder sengaja dikosongkan agar tidak menimpa data produksi.
      */
     public function run(): void
     {
-        // Call RolePermissionSeeder first
-        $this->call([
-            RolePermissionSeeder::class,
-        ]);
-
-        // Create admin user
-        $adminRole = \App\Models\Role::where('name', 'admin')->first();
-        
-        User::factory()->create([
-            'name' => 'Administrator',
-            'username' => 'admin',
-            'email' => 'admin@example.com',
-            'role_id' => $adminRole->id,
-            'password' => bcrypt('123'), // Change this to a secure password
-        ]);
+        //
     }
 }

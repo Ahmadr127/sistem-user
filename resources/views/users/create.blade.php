@@ -16,9 +16,9 @@
         <form action="{{ route('users.store') }}" method="POST">
             @csrf
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <x-input name="name" label="Nama Lengkap" :required="true" />
+                <x-input name="nama_lengkap" label="Nama Lengkap" :required="true" />
 
-                <x-input name="nik" label="NIK" />
+                <x-input name="nip" label="NIP" />
 
                 <x-input name="username" label="Username" :required="true" />
 
@@ -30,12 +30,11 @@
 
                 <div class="md:col-span-2">
                     <x-searchable-select
-                        name="role_id"
-                        label="Role"
-                        :options="$roles->map(fn($r) => ['value' => $r->id, 'label' => $r->display_name])"
-                        :selected="old('role_id')"
-                        placeholder="Pilih Role..."
-                        :required="true"
+                        name="unit_id"
+                        label="Unit"
+                        :options="$units->map(fn($u) => ['value' => $u->id, 'label' => $u->kode_unit . ' - ' . $u->nama_unit])"
+                        :selected="old('unit_id')"
+                        placeholder="Pilih Unit..."
                     />
                 </div>
 

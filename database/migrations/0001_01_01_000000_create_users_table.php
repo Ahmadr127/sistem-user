@@ -8,16 +8,33 @@ return new class extends Migration
 {
     /**
      * Run the migrations.
+     *
+     * Skema diselaraskan dengan data SIMUTU: users memakai nama_lengkap & nip,
+     * dan unit disimpan di tabel units.
      */
     public function up(): void
     {
+        if (! Schema::hasTable('units')) {
+            Schema::create('units', function (Blueprint $table) {
+                $table->id();
+                $table->string('kode_unit')->unique();
+                $table->string('nama_unit');
+                $table->text('deskripsi_unit')->nullable();
+                $table->string('status_unit', 20)->default('aktif');
+                $table->timestamps();
+            });
+        }
+
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
+            $table->string('nama_lengkap');
+            $table->string('nip')->nullable()->unique();
+            $table->string('username')->unique();
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->rememberToken();
+            $table->foreignId('unit_id')->nullable()->constrained('units')->onDelete('set null');
             $table->timestamps();
         });
 
@@ -45,5 +62,6 @@ return new class extends Migration
         Schema::dropIfExists('users');
         Schema::dropIfExists('password_reset_tokens');
         Schema::dropIfExists('sessions');
+        Schema::dropIfExists('units');
     }
 };

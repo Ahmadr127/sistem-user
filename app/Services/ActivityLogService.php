@@ -92,13 +92,14 @@ class ActivityLogService
 
     protected function resolveLogName(Model $subject): string
     {
-        // user -> user, OrganizationUnit -> organization_unit
+        // User -> user, Unit -> unit
         return Str::snake(class_basename($subject));
     }
 
     protected function defaultDescription(Model $subject, string $event): string
     {
-        $name = $subject->name ?? $subject->username ?? $subject->title ?? "#{$subject->getKey()}";
+        $name = $subject->nama_lengkap ?? $subject->nama_unit ?? $subject->name
+            ?? $subject->username ?? $subject->title ?? "#{$subject->getKey()}";
         return ucfirst($event) . " " . class_basename($subject) . " {$name}";
     }
 

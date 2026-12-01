@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Requests\OrganizationUnit;
+namespace App\Http\Requests\Unit;
 
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -11,6 +11,9 @@ class AddMember extends FormRequest
         return true;
     }
 
+    /**
+     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     */
     public function rules(): array
     {
         return [

@@ -6,11 +6,10 @@
 <div class="space-y-5">
     <!-- Welcome + Quick Actions -->
     <x-card>
-        <h2 class="text-2xl font-bold text-gray-900">Selamat Datang, {{ $user->name }}!</h2>
-        <p class="text-gray-500 mb-4">Sistem Manajemen Terintegrasi</p>
+        <h2 class="text-2xl font-bold text-gray-900">Selamat Datang, {{ $user->nama_lengkap }}!</h2>
+        <p class="text-gray-500 mb-4">Sistem Manajemen Pengguna & Unit</p>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-            @if($user->hasPermission('manage_users'))
             <a href="{{ route('users.index') }}" class="flex items-center p-3 bg-sp-primary/5 hover:bg-sp-primary/10 rounded-lg transition-colors group">
                 <div class="w-9 h-9 bg-sp-primary rounded-lg flex items-center justify-center mr-3 text-white flex-shrink-0 shadow-sm"><i class="bi bi-people-fill"></i></div>
                 <div>
@@ -18,22 +17,27 @@
                     <div class="text-xs text-sp-primary">Manajemen data pengguna</div>
                 </div>
             </a>
-            @endif
 
-            @if($user->hasPermission('manage_roles'))
-            <a href="{{ route('roles.index') }}" class="flex items-center p-3 bg-blue-500/5 hover:bg-blue-500/10 rounded-lg transition-colors group">
-                <div class="w-9 h-9 bg-blue-500 rounded-lg flex items-center justify-center mr-3 text-white flex-shrink-0 shadow-sm"><i class="bi bi-person-fill-check"></i></div>
+            <a href="{{ route('units.index') }}" class="flex items-center p-3 bg-emerald-500/5 hover:bg-emerald-500/10 rounded-lg transition-colors group">
+                <div class="w-9 h-9 bg-emerald-500 rounded-lg flex items-center justify-center mr-3 text-white flex-shrink-0 shadow-sm"><i class="bi bi-buildings-fill"></i></div>
                 <div>
-                    <div class="font-semibold text-sp-navy">Kelola Role</div>
-                    <div class="text-xs text-blue-500">Manajemen role pengguna</div>
+                    <div class="font-semibold text-sp-navy">Kelola Unit</div>
+                    <div class="text-xs text-emerald-600">Data unit kerja</div>
                 </div>
             </a>
-            @endif
+
+            <a href="{{ route('activity-logs.index') }}" class="flex items-center p-3 bg-purple-500/5 hover:bg-purple-500/10 rounded-lg transition-colors group">
+                <div class="w-9 h-9 bg-purple-500 rounded-lg flex items-center justify-center mr-3 text-white flex-shrink-0 shadow-sm"><i class="bi bi-clock-history"></i></div>
+                <div>
+                    <div class="font-semibold text-sp-navy">Audit Log</div>
+                    <div class="text-xs text-purple-600">Riwayat perubahan data</div>
+                </div>
+            </a>
         </div>
     </x-card>
 
     <!-- Stats -->
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
         @foreach($stats as $stat)
         <x-stats :label="$stat['label']" :value="$stat['value']" :icon="$stat['icon']" :color="$stat['color']" />
         @endforeach
@@ -62,11 +66,11 @@
     <x-card title="Data Pengguna" subtitle="Ketik di kolom pencarian untuk memfilter data">
         <x-searchable-table
             :columns="[
-                ['key' => 'name', 'label' => 'Nama'],
-                ['key' => 'nik', 'label' => 'NIK'],
+                ['key' => 'nama_lengkap', 'label' => 'Nama Lengkap'],
+                ['key' => 'nip', 'label' => 'NIP'],
                 ['key' => 'username', 'label' => 'Username'],
                 ['key' => 'email', 'label' => 'Email'],
-                ['key' => 'role', 'label' => 'Role'],
+                ['key' => 'unit', 'label' => 'Unit'],
                 ['key' => 'created_at', 'label' => 'Dibuat'],
             ]"
             :rows="$tableRows"

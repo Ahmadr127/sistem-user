@@ -2,11 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\OrganizationUnit;
-use App\Models\Permission;
-use App\Models\Role;
+use App\Models\ActivityLog;
+use App\Models\Unit;
 use App\Models\User;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class DashboardController extends Controller
@@ -17,9 +15,8 @@ class DashboardController extends Controller
 
         $stats = [
             ['label' => 'Pengguna', 'value' => User::count(), 'icon' => 'bi-people-fill', 'color' => 'bg-sp-primary'],
-            ['label' => 'Roles', 'value' => Role::count(), 'icon' => 'bi-person-fill-check', 'color' => 'bg-blue-500'],
-            ['label' => 'Permissions', 'value' => Permission::count(), 'icon' => 'bi-key-fill', 'color' => 'bg-purple-500'],
-            ['label' => 'Unit Organisasi', 'value' => OrganizationUnit::count(), 'icon' => 'bi-buildings-fill', 'color' => 'bg-emerald-500'],
+            ['label' => 'Unit', 'value' => Unit::count(), 'icon' => 'bi-buildings-fill', 'color' => 'bg-emerald-500'],
+            ['label' => 'Audit Log', 'value' => ActivityLog::count(), 'icon' => 'bi-clock-history', 'color' => 'bg-purple-500'],
         ];
 
         // Chart data: pengguna baru per bulan (6 bulan terakhir)
@@ -34,13 +31,13 @@ class DashboardController extends Controller
         }
 
         // Data untuk tabel dengan pencarian per kolom
-        $tableRows = User::with('role')->limit(50)->get()->map(fn($u) => [
-            'name' => $u->name,
-            'nik' => $u->nik ?? '-',
+        $tableRows = User::with('unit')->limit(50)->get()->map(fn ($u) => [
+            'nama_lengkap' => $u->nama_lengkap,
+            'nip' => $u->nip ?? '-',
             'username' => $u->username,
             'email' => $u->email,
-            'role' => $u->role->display_name ?? '-',
-            'created_at' => $u->created_at->format('d/m/Y'),
+            'unit' => $u->unit?->nama_unit ?? '-',
+            'created_at' => $u->created_at?->format('d/m/Y') ?? '-',
         ])->toArray();
 
         return view('dashboard', compact('user', 'stats', 'chartLabels', 'chartData', 'tableRows'));

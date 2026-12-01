@@ -13,7 +13,7 @@
     <x-card padding="false">
         <x-slot name="title">
             @if(isset($subject))
-                Log {{ class_basename($subject) }}: {{ $subject->name ?? $subject->title ?? '#'.$subject->id }}
+                Log {{ class_basename($subject) }}: {{ $subject->nama_lengkap ?? $subject->nama_unit ?? $subject->name ?? $subject->title ?? '#'.$subject->id }}
             @else
                 Audit Log - Update & Delete
             @endif
@@ -44,7 +44,7 @@
                 <select name="causer_id" onchange="this.form.submit()" class="px-3 py-1.5 text-sm border border-gray-300 rounded-md">
                     <option value="">Semua User (Pelaku)</option>
                     @foreach($users ?? [] as $u)
-                        <option value="{{ $u->id }}" {{ request('causer_id')==$u->id?'selected':'' }}>{{ $u->name }}</option>
+                        <option value="{{ $u->id }}" {{ request('causer_id')==$u->id?'selected':'' }}>{{ $u->nama_lengkap }}</option>
                     @endforeach
                 </select>
                 @if(request()->hasAny(['search','log_name','event','causer_id','date_from','date_to']))
@@ -74,7 +74,7 @@
                 <td class="px-4 py-3 whitespace-nowrap text-sm">
                     <div class="font-medium">{{ class_basename($log->subject_type) }} #{{ $log->subject_id }}</div>
                     @if($log->subject)
-                        <div class="text-xs text-gray-500">{{ $log->subject->name ?? $log->subject->title ?? '-' }}</div>
+                        <div class="text-xs text-gray-500">{{ $log->subject->nama_lengkap ?? $log->subject->nama_unit ?? $log->subject->name ?? $log->subject->title ?? '-' }}</div>
                     @else
                         <div class="text-xs text-red-500">(data terhapus)</div>
                     @endif
@@ -82,7 +82,7 @@
                 <td class="px-4 py-3 text-sm text-gray-900 max-w-xs truncate">{{ $log->description }}</td>
                 <td class="px-4 py-3 whitespace-nowrap text-sm">
                     @if($log->causer)
-                        <div class="font-medium">{{ $log->causer->name }}</div>
+                        <div class="font-medium">{{ $log->causer->nama_lengkap }}</div>
                         <div class="text-xs text-gray-500">{{ $log->causer->email ?? '' }}</div>
                     @else
                         <span class="text-gray-400">System</span>

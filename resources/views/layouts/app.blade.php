@@ -55,19 +55,7 @@
             <nav class="flex-1 overflow-y-auto sidebar-scroll px-6 pt-6">
                 @php
                     $menuGroups = config('menu');
-                    $canAccess = function ($item) {
-                        if (isset($item['permission'])) {
-                            return auth()->user()->hasPermission($item['permission']);
-                        }
-                        if (isset($item['permissions'])) {
-                            foreach ($item['permissions'] as $p) {
-                                if (auth()->user()->hasPermission($p)) {
-                                    return true;
-                                }
-                            }
-                        }
-                        return false;
-                    };
+                    $canAccess = fn ($item) => true;
                 @endphp
 
                 @foreach($menuGroups as $group)
@@ -162,7 +150,7 @@
                                     <i class="fas fa-user text-sm text-white"></i>
                                 </div>
                                 <div class="text-left hidden sm:block">
-                                    <div class="text-sm font-medium text-gray-700">{{ auth()->user()->name }}</div>
+                                    <div class="text-sm font-medium text-gray-700">{{ auth()->user()->nama_lengkap }}</div>
                                 </div>
                                 <i class="fas fa-chevron-down text-xs text-gray-400 transition-transform duration-200" :class="{ 'rotate-180': open }"></i>
                             </button>
@@ -179,12 +167,10 @@
                                  x-cloak>
                                 
                                 <div class="py-1">
-                                    @if(auth()->user()->hasPermission('view_dashboard'))
                                     <a href="{{ route('dashboard') }}" class="flex items-center px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors">
                                         <i class="fas fa-home w-4 h-4 mr-2 text-gray-400"></i>
                                         Dashboard
                                     </a>
-                                    @endif
 
                                     <a href="{{ route('profile.index') }}" class="flex items-center px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors">
                                         <i class="fas fa-user-circle w-4 h-4 mr-2 text-gray-400"></i>

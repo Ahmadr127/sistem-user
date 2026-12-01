@@ -19,7 +19,6 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        // Register custom middleware
-        $this->app['router']->aliasMiddleware('permission', \App\Http\Middleware\CheckPermission::class);
+        //
     }
 }

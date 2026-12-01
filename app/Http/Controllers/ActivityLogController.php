@@ -45,7 +45,7 @@ class ActivityLogController extends Controller
 
         $logs = $query->paginate($perPage)->withQueryString();
 
-        $users = User::select('id', 'name')->orderBy('name')->get();
+        $users = User::select('id', 'nama_lengkap')->orderBy('nama_lengkap')->get();
         $logNames = ActivityLog::select('log_name')->distinct()->pluck('log_name');
         $events = ActivityLog::select('event')->distinct()->pluck('event');
 
@@ -63,9 +63,7 @@ class ActivityLogController extends Controller
         // contoh: /activity-logs/subject/user/2  -> tampilkan log untuk user id 2
         $modelClass = match ($type) {
             'user' => \App\Models\User::class,
-            'role' => \App\Models\Role::class,
-            'organization-unit' => \App\Models\OrganizationUnit::class,
-            'organization-type' => \App\Models\OrganizationType::class,
+            'unit' => \App\Models\Unit::class,
             default => abort(404, 'Unknown subject type')
         };
 

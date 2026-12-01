@@ -19,13 +19,12 @@ class User extends Authenticatable
      * @var list<string>
      */
     protected $fillable = [
-        'name',
-        'nik',
+        'nama_lengkap',
+        'nip',
         'username',
         'email',
         'password',
-        'role_id',
-        'organization_unit_id',
+        'unit_id',
     ];
 
     /**
@@ -52,31 +51,18 @@ class User extends Authenticatable
     }
 
     /**
-     * @return BelongsTo<Role, $this>
+     * @return BelongsTo<Unit, $this>
      */
-    public function role(): BelongsTo
+    public function unit(): BelongsTo
     {
-        return $this->belongsTo(Role::class);
-    }
-
-    public function hasRole($role): bool
-    {
-        if (is_string($role)) {
-            return $this->role->name === $role;
-        }
-        return $this->role->id === $role->id;
-    }
-
-    public function hasPermission($permission): bool
-    {
-        return $this->role->hasPermission($permission);
+        return $this->belongsTo(Unit::class, 'unit_id');
     }
 
     /**
-     * @return BelongsTo<OrganizationUnit, $this>
+     * Nama tampil di sidebar / audit log.
      */
-    public function organizationUnit(): BelongsTo
+    public function getDisplayNameAttribute(): string
     {
-        return $this->belongsTo(OrganizationUnit::class);
+        return $this->nama_lengkap ?: $this->username;
     }
 }

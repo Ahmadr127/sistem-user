@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
-use App\Models\Role;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -15,7 +14,6 @@ class AuthController extends Controller
     {
         return view('auth.login');
     }
-
 
     public function login(Request $request)
     {
@@ -35,7 +33,7 @@ class AuthController extends Controller
         // Manual authentication using username or email
         $user = User::where($loginType, $request->login)->first();
 
-        if (!$user || !Hash::check($request->password, $user->password)) {
+        if (! $user || ! Hash::check($request->password, $user->password)) {
             return back()->withErrors([
                 'login' => 'Email/Username atau password salah.',
             ])->withInput();
@@ -44,31 +42,28 @@ class AuthController extends Controller
         // Manual login
         Auth::login($user);
         $request->session()->regenerate();
-        
+
         return redirect()->intended('/dashboard');
     }
 
     public function register(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'name' => 'required|string|max:255',
+            'nama_lengkap' => 'required|string|max:255',
+            'nip' => 'nullable|string|max:50|unique:users,nip',
             'username' => 'required|string|max:255|unique:users',
             'email' => 'required|string|email|max:255|unique:users',
             'password' => 'required|string|min:8|confirmed',
-            'role_id' => 'required|exists:roles,id'
+            'unit_id' => 'nullable|exists:units,id',
         ]);
 
         if ($validator->fails()) {
             return redirect()->back()->withErrors($validator)->withInput();
         }
 
-        $user = User::create([
-            'name' => $request->name,
-            'username' => $request->username,
-            'email' => $request->email,
-            'password' => Hash::make($request->password),
-            'role_id' => $request->role_id
-        ]);
+        $user = User::create($request->only([
+            'nama_lengkap', 'nip', 'username', 'email', 'unit_id',
+        ]) + ['password' => Hash::make($request->password)]);
 
         Auth::login($user);
 
